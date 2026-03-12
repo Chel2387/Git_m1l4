@@ -11,12 +11,20 @@ class Pokemon:
         self.pokemon_number = randint(1,1000)
         self.img = self.get_img()
         self.name = self.get_name()
+        self.stats = self.get_stats()
 
         Pokemon.pokemons[pokemon_trainer] = self
 
     # Метод для получения картинки покемона через API
     def get_img(self):
-        pass
+        url = f'https://pokeapi.co/api/v2/pokemon/{self.img}'
+        response = requests.get(url)
+        if response.status_code == 200:
+            data = response.json()
+            return (data['sprites']['other']['dream_world']['front_defult'])
+        else:
+            return "https://static.wikia.nocookie.net/pokemon/images/0/0d/025Pikachu.png/revision/latest/scale-to-width-down/1000?cb=20181020165701&path-prefix=ru"
+
     
     # Метод для получения имени покемона через API
     def get_name(self):
@@ -25,6 +33,15 @@ class Pokemon:
         if response.status_code == 200:
             data = response.json()
             return (data['forms'][0]['name'])
+        else:
+            return "Pikachu"
+        
+    def get_stats(self):
+        url = f'https://pokeapi.co/api/v2/pokemon/{self.stats}'
+        response = requests.get(url)
+        if response.status_code == 200:
+            data = response.json()
+            return (data['stats']['base_stat'])
         else:
             return "Pikachu"
 
@@ -37,5 +54,6 @@ class Pokemon:
     def show_img(self):
         return self.img
 
-
+    def show_stats(self):
+        return f"Основной стат: {self.stats}"
 
